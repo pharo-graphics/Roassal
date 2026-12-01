@@ -132,11 +132,6 @@ RSAbstractBandPlot >> computeXAndYValues [
 ]
 
 { #category : 'accessing' }
-RSAbstractBandPlot >> createdShapes [
-	^ self subclassResponsibility
-]
-
-{ #category : 'accessing' }
 RSAbstractBandPlot >> defaultBandsWidth [
 	^ bandScale rangeBand * 0.5
 ]
