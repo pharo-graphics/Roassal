@@ -459,7 +459,7 @@ RSViolinPlot >> computeYValues [
 
 { #category : 'accessing' }
 RSViolinPlot >> createViolinShapeFor: anObject dataset: dataset [
-	self assert: dataset notEmpty description: 'dataset can not be empty'.
+	self assert: dataset isNotEmpty description: 'dataset can not be empty'.
 	^ RSViolinPlotShape new
 		data: dataset;
 		model: anObject;

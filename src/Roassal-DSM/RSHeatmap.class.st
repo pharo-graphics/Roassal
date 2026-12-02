@@ -88,8 +88,8 @@ RSHeatmap >> dataMatrix [
 
 { #category : 'public' }
 RSHeatmap >> dataMatrix: aMatrix [
-	self assert: aMatrix notEmpty description: 'you need data in your matrix'.
-	self assert: (aMatrix allSatisfy: [ :each | each notEmpty ]) description: 'you do not have data in your rows'.
+	self assert: aMatrix isNotEmpty description: 'you need data in your matrix'.
+	self assert: (aMatrix allSatisfy: [ :each | each isNotEmpty ]) description: 'you do not have data in your rows'.
 	self assert: (aMatrix collect: [ :each | each size ] as: Set) size = 1 description: 'All rows in the matrix should have the same size'.
 	dataMatrix := aMatrix.
 	colorPalette domain: self computeDomain
