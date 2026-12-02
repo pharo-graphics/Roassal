@@ -3080,7 +3080,7 @@ RSAnimationExamples >> example45Beziers [
 								                   newShapes removeAll.
 								                   currentLines := lines.
 
-								                   [ currentLines notEmpty ] whileTrue: [
+								                   [ currentLines isNotEmpty ] whileTrue: [
 										                   | newLines lcolor |
 										                   lcolor := color scale: currentLines size.
 										                   newLines := (2 to: currentLines size)

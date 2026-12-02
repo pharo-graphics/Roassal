@@ -87,7 +87,7 @@ RSSankey >> computeBoxesBreadths [
 	| remainingBoxes nextBoxes x kx |
 	x := 0.
 	remainingBoxes := boxes.
-	[ remainingBoxes notEmpty and: [ x < boxes size ] ] whileTrue: [
+	[ remainingBoxes isNotEmpty and: [ x < boxes size ] ] whileTrue: [
 		nextBoxes := OrderedCollection new.
 		remainingBoxes do: [ :box |
 			box x: x.
