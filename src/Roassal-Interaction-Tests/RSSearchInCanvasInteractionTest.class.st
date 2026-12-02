@@ -70,9 +70,9 @@ RSSearchInCanvasInteractionTest >> testCustomSearchBlock [
 		cls := shape model.
 		(regExp match: cls name) or: [ regExp match: cls package name ] ].
 	search searchForShapes: 'Collection'.
-	self assert: canvas selectedShapes notEmpty.
+	self assert: canvas selectedShapes isNotEmpty.
 	search searchForShapes: 'Collections-Abstract'.
-	self assert: canvas selectedShapes notEmpty
+	self assert: canvas selectedShapes isNotEmpty
 ]
 
 { #category : 'tests' }

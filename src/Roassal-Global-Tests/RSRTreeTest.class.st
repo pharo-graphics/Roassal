@@ -85,7 +85,7 @@ RSRTreeTest >> testBalanced [
 			box size: 10.
 			box position: each * (10 @ 10).
 			tree add: box ].
-	self assert: tree notEmpty.
+	self assert: tree isNotEmpty.
 	self assert: tree size equals: 10.
 	self assert: tree isBalanced
 ]
@@ -103,7 +103,7 @@ RSRTreeTest >> testContainsPointInRTree [
 		       yourself.
 	collection := canvas shapeCollection.
 	canvas add: box.
-	self assert: collection notEmpty.
+	self assert: collection isNotEmpty.
 	shape := canvas shapeWithActionForPosition: position.
 	self assert: shape isNil.
 	shape := collection entryAtPoint: position.
@@ -157,9 +157,9 @@ RSRTreeTest >> testOneElementContains [
 	tree add: (RSBox new size: 10).
 
 	result := tree entriesAtPoint: 0@0.
-	self assert: result notEmpty.
+	self assert: result isNotEmpty.
 	result := tree entriesAtRectangle: (0@0 corner: 100@100).
-	self assert: result notEmpty
+	self assert: result isNotEmpty
 ]
 
 { #category : 'tests' }
@@ -178,7 +178,7 @@ RSRTreeTest >> testRemoveLeaf1 [
 	size := tree size.
 	leafs := self leafs.
 	shapes := leafs collect: [ :each | each contents ] as: RSGroup.
-	self assert: leafs notEmpty.
+	self assert: leafs isNotEmpty.
 	self assert: tree isBalanced.
 	shape := shapes shapeFromModel: 2.
 	tree remove: shape.
@@ -307,7 +307,7 @@ RSRTreeTest >> testThreeElements [
 	b2 := RSBox new size: 30; position: 30@30.
 	b3 := RSBox new size: 10; position: -10@ -10.
 	tree addAll: { b1. b2. b3 }.
-	self assert: tree notEmpty.
+	self assert: tree isNotEmpty.
 	self assert: tree size equals: 3.
 	self assert: tree root contents equals: nil.
 	self assert: tree root left isNotNil.
@@ -348,7 +348,7 @@ RSRTreeTest >> testTwoElements [
 	b1 := RSBox new size: 10.
 	b2 := RSBox new size: 30; position: 30@30.
 	tree addAll: { b1. b2 }.
-	self assert: tree notEmpty.
+	self assert: tree isNotEmpty.
 	self assert: tree size equals: 2.
 	self assert: tree root contents equals: nil.
 	self assert: tree root left isNotNil.

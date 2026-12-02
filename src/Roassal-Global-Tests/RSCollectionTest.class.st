@@ -93,7 +93,7 @@ RSCollectionTest >> testContainsPoint [
 		       position: position;
 		       yourself.
 	canvas add: box.
-	self assert: shapeCollection notEmpty.
+	self assert: shapeCollection isNotEmpty.
 	shape := canvas shapeWithActionForPosition: position.
 	self assert: shape isNil.
 	shape := shapeCollection entryAtPoint: position.
@@ -133,7 +133,7 @@ RSCollectionTest >> testContainsShapeWithInteractions [
 		       position: position;
 		       yourself.
 	canvas add: box.
-	self assert: shapeCollection notEmpty.
+	self assert: shapeCollection isNotEmpty.
 	shape := canvas shapeWithActionForPosition: position.
 	self assert: shape isNil.
 	shape := shapeCollection entryAtPoint: position.

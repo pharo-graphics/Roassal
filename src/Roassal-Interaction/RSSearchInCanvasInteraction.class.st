@@ -80,7 +80,7 @@ RSSearchInCanvasInteraction >> isKeyForSearch: evt [
 { #category : 'util' }
 RSSearchInCanvasInteraction >> isRegExpValid: regExp [
 	"Is the regular expression relevant to be processed"
-	^ regExp isNotNil and: [ regExp notEmpty ]
+	^ regExp isNotNil and: [ regExp isNotEmpty ]
 ]
 
 { #category : 'configuration' }

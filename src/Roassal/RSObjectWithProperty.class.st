@@ -108,7 +108,7 @@ RSObjectWithProperty >> hasInteraction: anInteractionClass [
 
 { #category : 'properties' }
 RSObjectWithProperty >> hasProperties [
-	^ properties isNotNil and: [ properties notEmpty ]
+	^ properties isNotNil and: [ properties isNotEmpty ]
 ]
 
 { #category : 'properties' }
