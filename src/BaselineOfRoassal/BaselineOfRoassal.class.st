@@ -168,9 +168,8 @@ BaselineOfRoassal >> geometry: spec [
 
 { #category : 'dependencies' }
 BaselineOfRoassal >> layouts: spec [
-	spec
-		baseline: 'RoassalLayouts'
-		with: [ spec repository: 'github://pharo-graphics/RoassalLayouts:v1.2.0/src' ]
+
+	spec baseline: 'RoassalLayouts' with: [ spec repository: 'github://pharo-graphics/RoassalLayouts:Pharo15/src' ]
 ]
 
 { #category : 'dependencies' }
