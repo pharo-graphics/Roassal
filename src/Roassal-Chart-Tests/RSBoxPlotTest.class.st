@@ -122,7 +122,7 @@ RSBoxPlotTest >> testBoxPlotWithOneBoxShape [
 	self assert: p boxShapes size equals: 1.
 	self assert: p boxShapes first class equals: RSBoxPlotShape.
 	window := p open.
-	self assert: p createdShapes notEmpty.
+	self assert: p createdShapes isNotEmpty.
 	window delete
 ]
 

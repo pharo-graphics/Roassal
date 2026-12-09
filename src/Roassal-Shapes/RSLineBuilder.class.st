@@ -327,7 +327,7 @@ RSLineBuilder >> connectFromAll: aFromBlockOrSymbol to: aBlockOrASymbol [
 	self resetCreatedEdges.
 	self fromShapes copy do: [ :e |
 		tfromElements := self fromShapes shapesFromModels: (aFromBlockOrSymbol rsValue: e model).
-		(tfromElements isNotNil and: [tfromElements notEmpty]) ifTrue: [
+		(tfromElements isNotNil and: [tfromElements isNotEmpty]) ifTrue: [
 			toElement := self toShapes shapeFromModel: (aBlockOrASymbol rsValue: e model).
 			tfromElements do: [ :fromElement |
 				self createEdgeIfNecessaryFrom: fromElement to: toElement ] ] ].
