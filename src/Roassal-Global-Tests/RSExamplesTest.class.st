@@ -40,14 +40,38 @@ RSExamplesTest >> testClassSideExamples [
 		[ window := met selector value: met methodClass soleInstance.
 		(window isSystemWindow or: [window isWindowPresenter])
 			ifTrue: [ window delete ]
-			ifFalse: [ noSystemWindow add: met ]
-		 ] onErrorDo: [ :error | errors add: met ].
+			ifFalse: [ noSystemWindow add: met -> window class name ]
+		 ] onErrorDo: [ :error | errors add: met -> error printString ].
 		]
 		displayingProgress: [ :met | met fullDisplayString ]
 		every: 500.
 	"class side example should return a window and run without errors"
-	self assert: errors isEmpty description: 'Some errors in class side examples'.
-	self assert: noSystemWindow isEmpty description: 'Some errors in class side examples'
+	self
+		assert: errors isEmpty
+		description: [
+			String streamContents: [ :stream |
+				stream nextPutAll: 'Errors in class side examples: '.
+				errors
+					do: [ :assoc |
+						stream
+							nextPutAll: assoc key printString;
+							nextPutAll: ' (';
+							nextPutAll: assoc value;
+							nextPut: $) ]
+					separatedBy: [ stream nextPutAll: ', ' ] ] ].
+	self
+		assert: noSystemWindow isEmpty
+		description: [
+			String streamContents: [ :stream |
+				stream nextPutAll: 'Class side examples not returning a window: '.
+				noSystemWindow
+					do: [ :assoc |
+						stream
+							nextPutAll: assoc key printString;
+							nextPutAll: ' (returned ';
+							nextPutAll: assoc value;
+							nextPut: $) ]
+					separatedBy: [ stream nextPutAll: ', ' ] ] ]
 ]
 
 { #category : 'tests' }
