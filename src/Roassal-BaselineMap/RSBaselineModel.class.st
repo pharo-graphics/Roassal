@@ -58,7 +58,7 @@ RSBaselineModel >> hash [
 RSBaselineModel >> inspectionBaselineMap: builder [
 	<inspectorPresentationOrder: 10 title: 'Dependencies Map'>
 	| canvas |
-	canvas := RSBaselineMapSettings classMapBuilder new
+	canvas := RSBaselineMapSettings classMapBuilderOrDefault new
 		in: [ :map |
 			self baselineClass
 				ifNotNil: [ map baseline: self baselineClass ] ];
