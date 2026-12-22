@@ -5,7 +5,7 @@ BaselineOf >> inspectionBaselineMap: aBuilder [
 	<inspectorPresentationOrder: 10 title: 'Dependencies Map'>
 	| canvas |
 	
-	canvas := RSBaselineMapSettings classMapBuilder new
+	canvas := RSBaselineMapSettings classMapBuilderOrDefault new
 		baseline: self class;
 		build;
 		canvas.
