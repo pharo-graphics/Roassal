@@ -39,7 +39,11 @@ RSLinesTest >> testArrowedLine [
 
 	other := line copy.
 	self deny: other equals: line.
-	self deny: other markerEnd hash equals: line markerEnd hash
+	self deny: other markerEnd hash equals: line markerEnd hash.
+	self deny: other markerEnd shape identicalTo: line markerEnd shape.
+	self assert: other markerEnd shape border identicalTo: other border.
+	self assert: line markerEnd shape border identicalTo: line border.
+	self deny: other border identicalTo: line border
 ]
 
 { #category : 'tests - colors' }
