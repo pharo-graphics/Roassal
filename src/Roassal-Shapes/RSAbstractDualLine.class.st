@@ -68,6 +68,7 @@ RSAbstractDualLine >> position: aPoint [
 	position := self position.
 	delta := aPoint - position.
 	self
+		translateAnchorsBy: delta;
 		startPoint: startPoint + delta;
 		endPoint: endPoint  + delta;
 		resetPath

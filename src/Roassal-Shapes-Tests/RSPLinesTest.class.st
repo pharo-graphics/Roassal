@@ -38,6 +38,15 @@ RSPLinesTest >> shapeClass: aClass [
 ]
 
 { #category : 'tests' }
+RSPLinesTest >> testCopyKeepsPointsOfOriginal [
+	| line |
+	line := self shapeClass new startPoint: 0@0; endPoint: 15@15; yourself.
+	line copy from: 40@40; to: 60@60.
+	self assert: line startPoint equals: 0@0.
+	self assert: line endPoint equals: 15@15
+]
+
+{ #category : 'tests' }
 RSPLinesTest >> testDraw [
 
 	canvas addShape: (self shapeClass new
@@ -74,4 +83,24 @@ RSPLinesTest >> testPosition [
 
 	line translateTo: newPos.
 	self assert: line position closeTo: newPos
+]
+
+{ #category : 'tests' }
+RSPLinesTest >> testRectangleBetweenTwoPoints [
+	| line expected |
+	line := self shapeClass new from: 0@0; to: 15@15; yourself.
+	expected := self shapeClass new startPoint: 0@0; endPoint: 15@15; yourself.
+	self assert: line encompassingRectangle equals: expected encompassingRectangle.
+	self assert: line startPoint equals: 0@0.
+	self assert: line endPoint equals: 15@15
+]
+
+{ #category : 'tests' }
+RSPLinesTest >> testUpdateKeepsTranslationBetweenTwoPoints [
+	| line |
+	line := self shapeClass new from: 0@0; to: 15@15; yourself.
+	line translateBy: 10@20.
+	line update.
+	self assert: line startPoint closeTo: 10@20.
+	self assert: line endPoint closeTo: 25@35
 ]

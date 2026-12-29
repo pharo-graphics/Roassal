@@ -63,6 +63,7 @@ RSAbstractControlPointsLine class >> isAbstract [
 
 { #category : 'transforming' }
 RSAbstractControlPointsLine >> basicTranslateBy: delta [
+	self translateAnchorsBy: delta.
 	controlPoints := controlPoints collect: [:p | p + delta ]
 ]
 
@@ -110,7 +111,14 @@ RSAbstractControlPointsLine >> position: aPoint [
 	| position delta |
 	position := self position.
 	delta := aPoint - position.
+	self translateAnchorsBy: delta.
 	self controlPoints: controlPoints + delta
+]
+
+{ #category : 'copying' }
+RSAbstractControlPointsLine >> postCopy [
+	super postCopy.
+	controlPoints := controlPoints copy
 ]
 
 { #category : 'accessing' }
