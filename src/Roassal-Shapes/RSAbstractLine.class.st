@@ -277,7 +277,8 @@ RSAbstractLine >> from [
 RSAbstractLine >> from: aShapeOrAPoint [
 	"Set the end point of the line"
 	from := self setAnchor: from shape: aShapeOrAPoint.
-	aShapeOrAPoint isPoint ifTrue: [ self startPoint: aShapeOrAPoint ]
+	(aShapeOrAPoint isPoint and: [ self controlPoints isNotEmpty ])
+		ifTrue: [ self startPoint: aShapeOrAPoint ]
 ]
 
 { #category : 'accessing' }
@@ -465,7 +466,8 @@ RSAbstractLine >> to [
 RSAbstractLine >> to: aShapeOrAPoint [
 	"Set the end point of the line"
 	to := self setAnchor: to shape: aShapeOrAPoint.
-	aShapeOrAPoint isPoint ifTrue: [ self endPoint: aShapeOrAPoint ]
+	(aShapeOrAPoint isPoint and: [ self controlPoints isNotEmpty ])
+		ifTrue: [ self endPoint: aShapeOrAPoint ]
 ]
 
 { #category : 'private' }

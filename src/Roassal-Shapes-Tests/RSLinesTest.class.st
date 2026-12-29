@@ -65,6 +65,26 @@ RSLinesTest >> testCompositeKeepsLineBetweenTwoPoints [
 ]
 
 { #category : 'tests' }
+RSLinesTest >> testControllerComputesPointsOfEmptyPolyline [
+	| box line |
+	line := RSPolyline new controlPoints: #(); from: 1@1; to: 20@2; yourself.
+	line controlPointsController: (RSBlockCPController new
+		block: [ :aLine | { aLine from. 5@0. aLine to } ];
+		yourself).
+	self assertEmpty: line controlPoints.
+	canvas add: line.
+	self assert: line controlPoints equals: { 1@1. 5@0. 20@2 }.
+
+	box := RSBox new size: 20; position: 50@50; yourself.
+	line := RSPolyline new controlPoints: #(); from: box; to: 20@2; yourself.
+	line controlPointsController: (RSBlockCPController new
+		block: [ :aLine | { aLine from position. 5@0. aLine to } ];
+		yourself).
+	canvas add: box; add: line.
+	self assert: line controlPoints equals: { 50@50. 5@0. 20@2 }
+]
+
+{ #category : 'tests' }
 RSLinesTest >> testControllerKeepsTranslationBetweenTwoPoints [
 	| line |
 	line := RSBezier new from: 0@0; to: 15@15; yourself.
