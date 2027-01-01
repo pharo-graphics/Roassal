@@ -56,10 +56,9 @@ RSBlocHost >> dirtyRectangle: aRectangleOrNil [
 	"Copied from RSMorphicHost"
 
 	| visibleRectangle |
-	dirtyRectangle := aRectangleOrNil.
-	dirtyRectangle ifNil: [ ^ self ].
+	aRectangleOrNil ifNil: [ ^ dirtyRectangle := nil ].
 	visibleRectangle := canvas visibleRectangle.
-	dirtyRectangle := dirtyRectangle intersect: visibleRectangle
+	dirtyRectangle := aRectangleOrNil intersect: visibleRectangle
 ]
 
 { #category : 'accessing' }
@@ -108,5 +107,5 @@ RSBlocHost >> updateDirtyRectangleWith: aRectangle [
 	self dirtyRectangle:
 		(dirtyRectangle
 			 ifNil: [ aRectangle ]
-			 ifNotNil: [ dirtyRectangle merge: aRectangle ])
+			 ifNotNil: [ :dr | dr merge: aRectangle ])
 ]
