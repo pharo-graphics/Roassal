@@ -213,7 +213,7 @@ RSBaselineCalypso >> collectAllProjectsIn: projects class: clazz level: level [
 	"This is baseline"
 
 	(version projects collect: #constructClassName)
-		select: [ :name | name notNil ]
+		select: [ :name | name isNotNil ]
 	 	thenDo: [ :name |
 			Smalltalk globals at: name asSymbol
 				ifPresent: [ :cls | self collectAllProjectsIn: projects class: cls level: level + 1 ]

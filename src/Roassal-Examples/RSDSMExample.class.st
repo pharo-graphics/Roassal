@@ -33,7 +33,7 @@ RTDSMExample new installTitle: 'EvolutionDSM'
 			assoc timeline 
 				ifNil:  [ nil ]
 				ifNotNil: [ :ob | ob collect: #value ] ].
-	b selectElement: [ :e| e model score notNil ].
+	b selectElement: [ :e| e model score isNotNil ].
 	b score: [ :assoc | assoc score ].
 	^ b 
 	
