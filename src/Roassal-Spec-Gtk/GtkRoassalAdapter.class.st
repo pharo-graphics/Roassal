@@ -350,7 +350,7 @@ GtkRoassalAdapter >> innerWidget [
 
 { #category : 'testing' }
 GtkRoassalAdapter >> isDragging [
-	^ eventBeginingDragging notNil
+	^ eventBeginingDragging isNotNil
 ]
 
 { #category : 'gtk events' }
@@ -436,7 +436,7 @@ GtkRoassalAdapter >> mouseMove: evt [
 				ifFalse: [ self eventMouseMove: evt ].
 			"emulate mouse over"
 			self handleMouseOver: evt ].
-	(clickEventClone notNil
+	(clickEventClone isNotNil
 		and: [ (evt position distanceTo: clickEventClone position) > 5 ])
 		ifTrue: [
 			self eventMouseDragStart: clickEventClone.
