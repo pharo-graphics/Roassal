@@ -106,16 +106,6 @@ RSTMarkeable >> markersIncludesPoint: aPoint [
 	^ false
 ]
 
-{ #category : 'accessing - markers' }
-RSTMarkeable >> privateMarkers [
-	^ self explicitRequirement
-]
-
-{ #category : 'accessing - markers' }
-RSTMarkeable >> privateMarkers: array [
-	 self explicitRequirement
-]
-
 { #category : 'public' }
 RSTMarkeable >> resetMarkers [
 	self privateMarkers: nil

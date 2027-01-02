@@ -173,11 +173,6 @@ RSTContainer >> edges [
 ]
 
 { #category : 'accessing' }
-RSTContainer >> fixedShapes [
-	^ self explicitRequirement
-]
-
-{ #category : 'accessing' }
 RSTContainer >> lines [
 	"Return all the lines contained in the canvas."
 	^ self privateEdges
@@ -290,36 +285,6 @@ RSTContainer >> numberOfNodes [
 		ifNotNil: [ :aGroupOfNodes | aGroupOfNodes size ]
 ]
 
-{ #category : 'private' }
-RSTContainer >> privateEdges [
-	^ self explicitRequirement
-]
-
-{ #category : 'private' }
-RSTContainer >> privateEdges: aTSGroup [
-	self explicitRequirement
-]
-
-{ #category : 'private' }
-RSTContainer >> privateNodes [
-	^ self explicitRequirement
-]
-
-{ #category : 'private' }
-RSTContainer >> privateNodes: aTSGroup [
-	self explicitRequirement
-]
-
-{ #category : 'private' }
-RSTContainer >> privateShapes [
-	^ self explicitRequirement
-]
-
-{ #category : 'private' }
-RSTContainer >> privateShapes: aCollection [
-	self explicitRequirement
-]
-
 { #category : 'shapes - ordering' }
 RSTContainer >> pushBack: arg1 [
 
@@ -370,11 +335,6 @@ RSTContainer >> removeNode: aNode [
 	self nodes remove: aNode ifAbsent: [  ]
 ]
 
-{ #category : 'removing' }
-RSTContainer >> removeShape: aShape [
-	^ self explicitRequirement
-]
-
 { #category : 'accessing' }
 RSTContainer >> shapeCollection [
 	^ shapeCollection
@@ -410,11 +370,6 @@ RSTContainer >> shapesFromModel: anObject [
 	"Retreive a shape from a given model. Return nil if not found"
 
 	^ self nodes shapesFromModel: anObject
-]
-
-{ #category : 'dirty areas' }
-RSTContainer >> updateDirtyRectangleWith: aRectangle [
-	self explicitRequirement
 ]
 
 { #category : 'private' }
