@@ -26,19 +26,6 @@ RSSelectionPresentationInteractionTest >> testBasic [
 ]
 
 { #category : 'tests' }
-RSSelectionPresentationInteractionTest >> testCanvasInspect [
-
-	| c window |
-	c := RSCanvas new.
-	c add: (RSBox model: 1).
-	window := c inspect.
-	window class = RSCanvas
-		ifTrue: [ c morph window delete ]
-		ifFalse: [ window delete ].
-	self assert: (c hasInteraction: RSSelectionPresentationInteraction)
-]
-
-{ #category : 'tests' }
 RSSelectionPresentationInteractionTest >> testClickOnCanvasShouldUnselectShape [
 
 	| c |

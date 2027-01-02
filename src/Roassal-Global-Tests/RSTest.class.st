@@ -20,3 +20,9 @@ RSTest >> assertIntegerPosition: shapes equals: anArray [
 		assert: (shapes collect: [ :each | each position asIntegerPoint ] as: Array)
 		equals: anArray
 ]
+
+{ #category : 'accessing' }
+RSTest class >> resources [
+
+	^ { RSWorldResource }
+]

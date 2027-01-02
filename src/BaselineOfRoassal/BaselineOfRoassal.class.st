@@ -30,6 +30,7 @@ BaselineOfRoassal >> baseline: spec [
 	"pharo7 not supported"
 
 	<baseline>
+	SystemVersion current major >= 15 ifTrue: [ self pharoProjects: spec ].
 	self baselineOfCommon: spec.
 
 	spec
@@ -68,7 +69,7 @@ BaselineOfRoassal >> baselineOfCommon: spec [
 
 		spec package: #Roassal with: [ spec requires: #( 'Geometry' 'NumericScales' 'RoassalLayouts' 'RTree' ) ].
 
-		self corePackagesNames , self examplePackagesNames , self testPackagesNames , self extraPackagesNames do: [ :name | spec package: name ].
+		self corePackagesNames , self examplePackagesNames , self testPackagesNames , self extraPackagesNames , self idePackagesNames , self ideTestPackagesNames do: [ :name | spec package: name ].
 
 		spec
 			package: #'Roassal-Bloc' with: [ spec requires: #( 'Bloc' ) ];
@@ -82,9 +83,12 @@ BaselineOfRoassal >> baselineOfCommon: spec [
 			package: #'Roassal-Chart-DataFrame' with: [ spec requires: #( 'DataFrame' 'AIDatasets' ) ].
 
 		spec
-			group: 'Core' with: #( 'Roassal' ) , self corePackagesNames;
+			"Base and BaseTests load in a minimal image. Core and Tests add the integration with Calypso and NewTools"
+			group: 'Base' with: #( 'Roassal' ) , self corePackagesNames;
+			group: 'BaseTests' with: #( 'Base' ) , self testPackagesNames;
+			group: 'Core' with: #( 'Base' ) , self idePackagesNames;
 			group: 'Examples' with: #( 'Core' ) , self examplePackagesNames;
-			group: 'Tests' with: #( 'Core' ) , self testPackagesNames;
+			group: 'Tests' with: #( 'Core' 'BaseTests' ) , self ideTestPackagesNames;
 			group: 'SVGExamples' with: #( 'Examples' 'Roassal-SVG-Examples' );
 			group: 'SVGImporter' with: #( 'SVGExamples' 'Roassal-SVG-Importer' );
 			group: 'Gtk' with: #( 'Roassal-Gtk' 'Roassal-Spec-Gtk' );
@@ -122,7 +126,6 @@ BaselineOfRoassal >> corePackagesNames [
 	'Roassal-Menu'
 	'Roassal-Spec'
 	'Roassal-Spec-Morphic'
-	'Roassal-BaselineMap'
 	'Roassal-SVG'
 	'Roassal-Class-Examples'
 	'Roassal-Mondrian'
@@ -166,6 +169,19 @@ BaselineOfRoassal >> geometry: spec [
 		spec repository: 'github://pharo-contributions/Geometry:v1.2.1/src' ]
 ]
 
+{ #category : 'API-packages' }
+BaselineOfRoassal >> idePackagesNames [
+	"They need Calypso or NewTools, that must be in the image already"
+
+	^ #( 'Roassal-BaselineMap' 'Roassal-NewTools' )
+]
+
+{ #category : 'API-packages' }
+BaselineOfRoassal >> ideTestPackagesNames [
+
+	^ #( 'Roassal-BaselineMap-Tests' 'Roassal-NewTools-Tests' )
+]
+
 { #category : 'dependencies' }
 BaselineOfRoassal >> layouts: spec [
 
@@ -179,10 +195,38 @@ BaselineOfRoassal >> numeric: spec [
 ]
 
 { #category : 'dependencies' }
+BaselineOfRoassal >> pharoProjects: spec [
+	"Projects of Pharo. Named without a repository, they come from the Pharo version.
+	They are declared first because NumericScales extends the colors, loaded by Athens"
+
+	spec for: #common do: [
+		spec
+			baseline: 'Athens' with: [ spec loads: #( 'Core' ) ];
+			baseline: 'MorphicDesktop';
+			baseline: 'MorphicWidgets';
+			baseline: 'Reflectivity';
+			baseline: 'SUnit' with: [ spec loads: #( 'Core' ) ].
+		self spec2: spec.
+		spec
+			package: 'Athens-SVG-PathConverter' with: [ spec requires: #( 'Athens' ) ];
+			package: 'Roassal' with: [
+				spec requires: #( 'Athens' 'MorphicDesktop' 'MorphicWidgets' 'Reflectivity' 'Spec2' 'SUnit' ) ] ]
+]
+
+{ #category : 'dependencies' }
 BaselineOfRoassal >> rtree: spec [
 	spec
 		baseline: 'RTree'
 		with: [ spec repository: 'github://pharo-graphics/RTree:v1.01/src' ]
+]
+
+{ #category : 'dependencies' }
+BaselineOfRoassal >> spec2: spec [
+
+	spec baseline: 'Spec2' with: [
+		spec
+			repository: 'github://pharo-spec/Spec:Pharo15/src';
+			loads: #( 'Core' ) ]
 ]
 
 { #category : 'dependencies' }
@@ -203,7 +247,6 @@ BaselineOfRoassal >> testPackagesNames [
 	'Roassal-UML-Tests'
 	'Roassal-Spec-Tests'
 	'Roassal-Inspector-Tests'
-	'Roassal-BaselineMap-Tests'
 	'Roassal-SVG-Tests'
 	)
 ]

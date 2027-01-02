@@ -22,24 +22,6 @@ Class {
 	#tag : 'Core'
 }
 
-{ #category : 'examples' }
-RSObjectWithProperty class >> exampleCanvas [
-
-	| c |
-	c := RSCanvas new.
-	c propertyAt: #rick put: #morty.
-	^ c properties inspector
-]
-
-{ #category : 'examples' }
-RSObjectWithProperty class >> exampleShapeBox [
-
-	| shape |
-	shape := RSBox new.
-	shape propertyAt: #randy put: #stan.
-	^ shape properties inspector
-]
-
 { #category : 'interactions' }
 RSObjectWithProperty >> @ anInteractionClassOrInstance [
 	"Add an interaction to the canvas or a shape.

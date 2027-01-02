@@ -14,3 +14,9 @@ RSSpecExamplesTest >> testRunExamples [
 		thenSelect: [ :cls | cls isNotNil ].
 	classes do: [ :cls | cls new asWindow open delete ]
 ]
+
+{ #category : 'accessing' }
+RSSpecExamplesTest class >> resources [
+
+	^ { RSWorldResource }
+]

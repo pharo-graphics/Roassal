@@ -36,7 +36,7 @@ RoassalSpecTest >> testTakeKeyboardFocus [
 	spec := SpRoassalInspectorPresenter new.
 	spec canvas: canvas.
 	window := spec open.
-	window2 := StPlayground new open.
+	window2 := SpTextPresenter new open.
 	self deny: canvas morph hasKeyboardFocus.
 	canvas morph mouseDown: (MouseButtonEvent new
 		setType: nil
