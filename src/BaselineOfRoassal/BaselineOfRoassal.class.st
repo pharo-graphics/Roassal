@@ -185,7 +185,12 @@ BaselineOfRoassal >> ideTestPackagesNames [
 { #category : 'dependencies' }
 BaselineOfRoassal >> layouts: spec [
 
-	spec baseline: 'RoassalLayouts' with: [ spec repository: 'github://pharo-graphics/RoassalLayouts:Pharo15/src' ]
+	"It does not load in strict mode yet"
+
+	spec baseline: 'RoassalLayouts' with: [
+		spec
+			repository: 'github://pharo-graphics/RoassalLayouts:Pharo15/src';
+			strict: false ]
 ]
 
 { #category : 'dependencies' }
@@ -213,11 +218,23 @@ BaselineOfRoassal >> pharoProjects: spec [
 				spec requires: #( 'Athens' 'MorphicDesktop' 'MorphicWidgets' 'Reflectivity' 'Spec2' 'SUnit' ) ] ]
 ]
 
+{ #category : 'accessing' }
+BaselineOfRoassal >> project [
+	"The packages of Roassal depend on each other in cycles. Loaded one by one, they have undeclared variables and do not load in strict mode"
+
+	^ super project
+		  loadType: #atomic;
+		  yourself
+]
+
 { #category : 'dependencies' }
 BaselineOfRoassal >> rtree: spec [
-	spec
-		baseline: 'RTree'
-		with: [ spec repository: 'github://pharo-graphics/RTree:v1.01/src' ]
+	"It does not load in strict mode yet"
+
+	spec baseline: 'RTree' with: [
+		spec
+			repository: 'github://pharo-graphics/RTree:v1.01/src';
+			strict: false ]
 ]
 
 { #category : 'dependencies' }
