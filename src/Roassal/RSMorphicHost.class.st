@@ -92,11 +92,9 @@ RSMorphicHost >> dirtyRectangle [
 RSMorphicHost >> dirtyRectangle: aRectangleOrNil [
 
 	| visibleRectangle |
-	dirtyRectangle := aRectangleOrNil.
-	dirtyRectangle ifNil: [ ^ self ].
+	aRectangleOrNil ifNil: [ ^ dirtyRectangle := nil ].
 	visibleRectangle := canvas visibleRectangle.
-	"We already do the same check above but this second guard is here to workaround a concurrency problem..."
-	dirtyRectangle := dirtyRectangle ifNotNil: [ :dr | dr intersect: visibleRectangle ]
+	dirtyRectangle := aRectangleOrNil intersect: visibleRectangle
 ]
 
 { #category : 'antialiasing' }
@@ -174,5 +172,5 @@ RSMorphicHost >> signalUpdate [
 RSMorphicHost >> updateDirtyRectangleWith: aRectangle [
 	self dirtyRectangle: (dirtyRectangle
 			 ifNil: [ aRectangle ]
-			 ifNotNil: [ dirtyRectangle merge: aRectangle ])
+			 ifNotNil: [ :dr | dr merge: aRectangle ])
 ]
