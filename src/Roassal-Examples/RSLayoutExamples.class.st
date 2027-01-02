@@ -466,7 +466,7 @@ RSLayoutExamples >> example18ClusterTree [
 	<script: 'self new example18ClusterTree open'>
 	| canvas shapes |
 	canvas := RSCanvas new.
-	canvas addAll: (#(linear sqrt log) collect: [ :scale |
+	canvas addAll: (#(linear sqrt symlog) collect: [ :scale |
 		| group |
 		group := RSGroup new.
 		shapes := Morph withAllSubclasses collect: [ :cls |
@@ -696,7 +696,7 @@ RSLayoutExamples >> example22ClassHierarchies [
 		               Collection.
 		               Magnitude.
 		               RSObject.
-		               RBNode }.
+		               OCNode }.
 
 	gr := 1.61803398875.
 	commits := Array streamContents: [ :aStream |
