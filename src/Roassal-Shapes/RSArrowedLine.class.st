@@ -44,16 +44,6 @@ RSArrowedLine >> border: aRSBorder [
 	self markersDo: [ :m | m shape border: aRSBorder ]
 ]
 
-{ #category : 'copying' }
-RSArrowedLine >> copy [
-	| copy head |
-	copy := super copy.
-	head := copy markerEnd shape.
-	copy markerEnd: self markerEnd copy.
-	copy markerEnd shape: head.
-	^ copy
-]
-
 { #category : 'initialization' }
 RSArrowedLine >> defaultHead [
 	| shape marker |
@@ -74,7 +64,15 @@ RSArrowedLine >> initialize [
 
 { #category : 'copying' }
 RSArrowedLine >> postCopy [
-	super postCopy.
+	| originalMarkerEnd |
+	originalMarkerEnd := self markerEnd.
 	markers := nil.
-	self markerEnd: self defaultHead
+	super postCopy.
+	self markerEnd: (originalMarkerEnd
+		ifNil: [ self defaultHead ]
+		ifNotNil: [ :marker |
+			| copiedMarker |
+			copiedMarker := marker copy.
+			copiedMarker shape border: self border.
+			copiedMarker ])
 ]
