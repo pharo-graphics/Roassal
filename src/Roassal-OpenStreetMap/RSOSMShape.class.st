@@ -61,10 +61,9 @@ RSOSMShape >> cacheSize: aNumber [
 
 { #category : 'accessing' }
 RSOSMShape >> computeEncompassingRectangle [
-	| canvas |
-	canvas := self canvas.
-	canvas ifNil: [ ^ 0@0 corner: 0@0 ].
-	^ canvas visibleRectangle
+	| half |
+	half := self equatorLength / 2.0.
+	^ half negated @ half negated corner: half @ half
 ]
 
 { #category : 'private' }
