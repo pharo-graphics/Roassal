@@ -436,15 +436,20 @@ For example:
 	-=-=-=-=
 
 	"
-	| savedValues |
-	savedValues := aShape properties
-		at: self copyKey , selector
+	| activeKey originalKey activeRecords newValue |
+	activeKey := (#RSHighlightableActive , selector) asSymbol.
+	originalKey := (#RSHighlightableOriginal , selector) asSymbol.
+	activeRecords := aShape properties
+		at: activeKey
 		ifAbsentPut: [ OrderedCollection new ].
-	savedValues add: (selector value: aShape).
+	activeRecords ifEmpty: [
+		aShape properties at: originalKey put: (selector value: aShape) ].
+	newValue := anObject rsValue: aShape.
+	activeRecords add: self copyKey -> newValue.
 
 	aShape
 		perform: selector asMutator
-		with: (anObject rsValue: aShape)
+		with: newValue
 ]
 
 { #category : 'actions' }
@@ -476,15 +481,27 @@ RSHighlightable >> restore: aShape selector: selector [
 	c
 	-=-=-=-=-=-=-=-=-=-=-=-=
 "
-	| key savedValues |
-	key := self copyKey, selector.
-	savedValues := aShape properties
-		at: key
+	| activeKey originalKey activeRecords index valueToRestore |
+	activeKey := (#RSHighlightableActive , selector) asSymbol.
+	originalKey := (#RSHighlightableOriginal , selector) asSymbol.
+	activeRecords := aShape properties
+		at: activeKey
 		ifAbsent: [ ^ self ].
+	index := activeRecords findLast: [ :assoc | assoc key = self copyKey ].
+	index = 0 ifTrue: [ ^ self ].
+	activeRecords removeAt: index.
+	valueToRestore := activeRecords
+		ifEmpty: [
+			| original |
+			original := aShape properties at: originalKey.
+			aShape properties
+				removeKey: activeKey;
+				removeKey: originalKey.
+			original ]
+		ifNotEmpty: [ activeRecords last value ].
 	aShape
 		perform: selector asMutator
-		with: savedValues removeLast.
-	savedValues ifEmpty: [ aShape properties removeKey: key ]
+		with: valueToRestore
 ]
 
 { #category : 'actions' }
