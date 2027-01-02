@@ -17,23 +17,12 @@ RSTAnnounceable >> announce: anEvent [
 ]
 
 { #category : 'announcer' }
-RSTAnnounceable >> announcementClasses [
-	"must return a collection of Announcement classes"
-	^ self explicitRequirement
-]
-
-{ #category : 'announcer' }
 RSTAnnounceable >> announcer [
 	^ self privateAnnouncer ifNil: [
 		| a |
 		a := Announcer new.
 		self announcer: a.
 		a ]
-]
-
-{ #category : 'announcer' }
-RSTAnnounceable >> announcer: anAnnouncer [
-	self explicitRequirement
 ]
 
 { #category : 'public' }
@@ -98,11 +87,6 @@ RSTAnnounceable >> leftClick [
 		canvas: self canvas;
 		shape: self;
 		yourself)
-]
-
-{ #category : 'announcer' }
-RSTAnnounceable >> privateAnnouncer [
-	^ self explicitRequirement
 ]
 
 { #category : 'removing' }
