@@ -34,3 +34,24 @@ RSMapBuilderTest >> testHighlightOnNode [
 		shape: builder canvas nodes first;
 		yourself)
 ]
+
+{ #category : 'tests' }
+RSMapBuilderTest >> testInspectionBaselineMapUsesDefaultBuilderWhenSettingIsNil [
+	| originalBuilder model modelPresenter baselinePresenter |
+	originalBuilder := RSBaselineMapSettings classMapBuilder.
+	[
+		RSBaselineMapSettings classMapBuilder: nil.
+		self
+			assert: RSBaselineMapSettings classMapBuilder
+			equals: RSBaselineMapSettings defaultClassMapBuilder.
+
+		model := RSBaselineModel new
+			baselineClass: BaselineOfGeometry;
+			yourself.
+		modelPresenter := model inspectionBaselineMap: SpPresenterBuilder new.
+		self assert: modelPresenter canvas isNotNil.
+
+		baselinePresenter := BaselineOfGeometry new inspectionBaselineMap: SpPresenterBuilder new.
+		self assert: baselinePresenter canvas isNotNil ]
+		ensure: [ RSBaselineMapSettings classMapBuilder: originalBuilder ]
+]

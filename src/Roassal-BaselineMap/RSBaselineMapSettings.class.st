@@ -14,7 +14,7 @@ Class {
 
 { #category : 'accessing' }
 RSBaselineMapSettings class >> classMapBuilder [
-	^ classMapBuilder
+	^ classMapBuilder ifNil: [ self defaultClassMapBuilder ]
 ]
 
 { #category : 'accessing' }
