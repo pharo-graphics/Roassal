@@ -276,7 +276,9 @@ RSAbstractLine >> from [
 { #category : 'accessing' }
 RSAbstractLine >> from: aShapeOrAPoint [
 	"Set the end point of the line"
-	from := self setAnchor: from shape: aShapeOrAPoint
+	from := self setAnchor: from shape: aShapeOrAPoint.
+	(aShapeOrAPoint isPoint and: [ self controlPoints isNotEmpty ])
+		ifTrue: [ self startPoint: aShapeOrAPoint ]
 ]
 
 { #category : 'accessing' }
@@ -463,7 +465,18 @@ RSAbstractLine >> to [
 { #category : 'accessing' }
 RSAbstractLine >> to: aShapeOrAPoint [
 	"Set the end point of the line"
-	to := self setAnchor: to shape: aShapeOrAPoint
+	to := self setAnchor: to shape: aShapeOrAPoint.
+	(aShapeOrAPoint isPoint and: [ self controlPoints isNotEmpty ])
+		ifTrue: [ self endPoint: aShapeOrAPoint ]
+]
+
+{ #category : 'private' }
+RSAbstractLine >> translateAnchorsBy: delta [
+	"A line between two points moves with them, else the next update puts it back where it was.
+	A line with a shape at one end follows that shape, and its point stays in place."
+	(from isPoint and: [ to isPoint ]) ifFalse: [ ^ self ].
+	from := from + delta.
+	to := to + delta
 ]
 
 { #category : 'update' }

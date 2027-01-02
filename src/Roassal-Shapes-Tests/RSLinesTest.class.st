@@ -53,6 +53,54 @@ RSLinesTest >> testColorLineAndMarker [
 ]
 
 { #category : 'tests' }
+RSLinesTest >> testCompositeKeepsLineBetweenTwoPoints [
+	| line composite expected |
+	line := RSLine new from: 0@0; to: 15@15; yourself.
+	composite := { line } asGroup asShape.
+	expected := line controlPoints.
+	line update.
+	self assert: composite encompassingRectangle floatCenter closeTo: 7.5@7.5.
+	self assert: line position closeTo: 0@0.
+	self assert: line controlPoints equals: expected
+]
+
+{ #category : 'tests' }
+RSLinesTest >> testControllerComputesPointsOfEmptyPolyline [
+	| box line |
+	line := RSPolyline new controlPoints: #(); from: 1@1; to: 20@2; yourself.
+	line controlPointsController: (RSBlockCPController new
+		block: [ :aLine | { aLine from. 5@0. aLine to } ];
+		yourself).
+	self assertEmpty: line controlPoints.
+	canvas add: line.
+	self assert: line controlPoints equals: { 1@1. 5@0. 20@2 }.
+
+	box := RSBox new size: 20; position: 50@50; yourself.
+	line := RSPolyline new controlPoints: #(); from: box; to: 20@2; yourself.
+	line controlPointsController: (RSBlockCPController new
+		block: [ :aLine | { aLine from position. 5@0. aLine to } ];
+		yourself).
+	canvas add: box; add: line.
+	self assert: line controlPoints equals: { 50@50. 5@0. 20@2 }
+]
+
+{ #category : 'tests' }
+RSLinesTest >> testControllerKeepsTranslationBetweenTwoPoints [
+	| line |
+	line := RSBezier new from: 0@0; to: 15@15; yourself.
+	line controlPointsController: (RSBlockCPController new
+		block: [ :aLine | { aLine from. aLine to } ];
+		yourself).
+	line translateBy: 10@20; update.
+	self assert: line startPoint closeTo: 10@20.
+	self assert: line endPoint closeTo: 25@35.
+	"A composite moves its children with this message"
+	line basicTranslateBy: 5@5; update.
+	self assert: line startPoint closeTo: 15@25.
+	self assert: line endPoint closeTo: 30@40
+]
+
+{ #category : 'tests' }
 RSLinesTest >> testDrawBezierLine [
 	canvas addShape: (RSBezier new
 		strokeColor: Color red;
@@ -184,6 +232,21 @@ RSLinesTest >> testFormatMarker [
 ]
 
 { #category : 'tests' }
+RSLinesTest >> testGridLayoutWithLineBetweenTwoPoints [
+	| shapes rectangles |
+	shapes := (1 to: 5) collect: [ :i | RSEllipse new radius: 8; yourself ] as: OrderedCollection.
+	shapes add: (RSLine new from: 0@0; to: 15@15; yourself) beforeIndex: 3.
+	RSGridLayout new lineItemsCount: 1; gapSize: 5; on: shapes asGroup.
+	"Adding the line updates it: it must stay where the layout put it"
+	canvas addAll: shapes.
+
+	rectangles := shapes collect: [ :shape | shape encompassingRectangle ].
+	rectangles overlappingPairsDo: [ :above :below |
+		self assert: below top - above bottom closeTo: 5.
+		self assert: below floatCenter x closeTo: above floatCenter x ]
+]
+
+{ #category : 'tests' }
 RSLinesTest >> testInvert [
 	| line positionBefore |
 	line := RSLine new.
@@ -192,6 +255,19 @@ RSLinesTest >> testInvert [
 	line invert.
 	self assert: line controlPoints equals: {2@0.5. 2@1.5}.
 	self assert: line position equals: positionBefore y @ positionBefore x
+]
+
+{ #category : 'tests' }
+RSLinesTest >> testLineBetweenShapeAndPoint [
+	| box line |
+	box := RSBox new size: 20; position: 50@50; yourself.
+	line := RSLine new from: box; to: 100@0; yourself.
+	canvas add: box; add: line.
+	self assert: line controlPoints equals: { 50@50. 100@0 }.
+	box translateTo: 10@20.
+	self assert: line controlPoints equals: { 10@20. 100@0 }.
+	line translateBy: 5@5; update.
+	self assert: line controlPoints equals: { 10@20. 100@0 }
 ]
 
 { #category : 'tests' }
