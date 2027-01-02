@@ -49,30 +49,6 @@ Class {
 	#tag : 'Core'
 }
 
-{ #category : 'examples' }
-RSShape class >> exampleBox [
-
-	| box |
-	box := RSBox new.
-	^ box inspector
-]
-
-{ #category : 'examples' }
-RSShape class >> exampleLabel [
-
-	| lb |
-	lb := RSLabel text: 'Roassal'.
-	^ lb inspector
-]
-
-{ #category : 'examples' }
-RSShape class >> exampleLine [
-
-	| l |
-	l := RSLine new controlPoints: {10@10. 20@20}.
-	^ l inspector
-]
-
 { #category : 'accessing' }
 RSShape class >> model: anObject [
 	"Create an instance of myself with anObject as model"
