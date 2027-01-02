@@ -414,7 +414,7 @@ RSChartExample >> example23PopupInScatterPlot [
 	plot ellipses with: classes do: [ :e :cls | e model: cls ].
 	plot ellipses @ (RSPopup themeText: [:model |
 		model name, String cr, 'LOC: ', model linesOfCode asString]).
-	^ chart
+	^ chart canvas
 ]
 
 { #category : 'examples' }
