@@ -1,8 +1,7 @@
 name: Roassal-ISO
 
 # Load Roassal alone in a minimal Pharo image, and run its tests.
-# The load is not strict, because RoassalLayouts and RTree do not load in strict mode yet.
-# A missing superclass or extended class makes the load fail. Other missing classes are seen only by the tests.
+# The load is strict: a missing dependency makes it fail. Only RoassalLayouts and RTree are not strict yet, see the baseline.
 
 env:
   PHARO_CI_TESTING_ENVIRONMENT: 1
@@ -38,7 +37,7 @@ jobs:
       # The projects of Pharo named in the baselines come from the commit of the image
       - name: Load Roassal
         working-directory: iso
-        run: ./pharo iso.image metacello install --signalErrorOnWarning tonel://../src Roassal --groups BaseTests
+        run: ./pharo iso.image metacello install --strict --signalErrorOnWarning tonel://../src Roassal --groups BaseTests
       - name: Run Tests
         working-directory: iso
         run: ./pharo iso.image test --junit-xml-output --deprecations-as-errors --fail-on-failure --stage-name Roassal-ISO 'Roassal.*'

@@ -218,6 +218,15 @@ BaselineOfRoassal >> pharoProjects: spec [
 				spec requires: #( 'Athens' 'MorphicDesktop' 'MorphicWidgets' 'Reflectivity' 'Spec2' 'SUnit' ) ] ]
 ]
 
+{ #category : 'accessing' }
+BaselineOfRoassal >> project [
+	"The packages of Roassal depend on each other in cycles. Loaded one by one, they have undeclared variables and do not load in strict mode"
+
+	^ super project
+		  loadType: #atomic;
+		  yourself
+]
+
 { #category : 'dependencies' }
 BaselineOfRoassal >> rtree: spec [
 	"It does not load in strict mode yet"
