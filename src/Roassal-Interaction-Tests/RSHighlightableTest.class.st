@@ -186,3 +186,61 @@ RSHighlightableTest >> testWithOutgoingLines [
 	self assert: shapes size equals: 2.
 	self assert: (shapes allSatisfy: [ :s | s isNode ])
 ]
+
+{ #category : 'tests' }
+RSHighlightableTest >> testMultipleHighlightablesUnhighlightInReverseOrder [
+
+	| canvas shape hl1 hl2 |
+	canvas := RSCanvas new.
+	shape := RSCircle new
+		size: 50;
+		color: Color white;
+		yourself.
+	canvas add: shape.
+
+	hl1 := RSHighlightable new highlightColor: Color red translucent; yourself.
+	hl2 := RSHighlightable new highlightColor: Color orange translucent; yourself.
+	shape @ hl1.
+	shape @ hl2.
+
+	hl1 doHighlight: shape.
+	self assert: shape color equals: Color red translucent.
+	hl2 doHighlight: shape.
+	self assert: shape color equals: Color orange translucent.
+
+	hl2 doUnhighlight: shape.
+	self assert: shape color equals: Color red translucent.
+	hl1 doUnhighlight: shape.
+	self assert: shape color equals: Color white.
+	self deny: (shape properties includesKey: #RSHighlightableActivecolor).
+	self deny: (shape properties includesKey: #RSHighlightableOriginalcolor)
+]
+
+{ #category : 'tests' }
+RSHighlightableTest >> testMultipleHighlightablesUnhighlightInSameOrder [
+
+	| canvas shape hl1 hl2 |
+	canvas := RSCanvas new.
+	shape := RSCircle new
+		size: 50;
+		color: Color white;
+		yourself.
+	canvas add: shape.
+
+	hl1 := RSHighlightable new highlightColor: Color red translucent; yourself.
+	hl2 := RSHighlightable new highlightColor: Color orange translucent; yourself.
+	shape @ hl1.
+	shape @ hl2.
+
+	hl1 doHighlight: shape.
+	self assert: shape color equals: Color red translucent.
+	hl2 doHighlight: shape.
+	self assert: shape color equals: Color orange translucent.
+
+	hl1 doUnhighlight: shape.
+	self assert: shape color equals: Color orange translucent.
+	hl2 doUnhighlight: shape.
+	self assert: shape color equals: Color white.
+	self deny: (shape properties includesKey: #RSHighlightableActivecolor).
+	self deny: (shape properties includesKey: #RSHighlightableOriginalcolor)
+]
